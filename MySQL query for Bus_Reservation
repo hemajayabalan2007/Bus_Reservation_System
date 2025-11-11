@@ -1,0 +1,62 @@
+-- ✅ Create the main database
+CREATE DATABASE IF NOT EXISTS bus_reservation;
+
+-- ✅ Use this database
+USE bus_reservation;
+
+-- ✅ Drop tables if they exist (optional, for a clean start)
+DROP TABLE IF EXISTS bookings;
+DROP TABLE IF EXISTS buses;
+DROP TABLE IF EXISTS users;
+
+-- ✅ Create the 'users' table
+CREATE TABLE users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(50) NOT NULL,
+    password VARCHAR(50) NOT NULL,
+    role ENUM('admin','user') NOT NULL
+);
+
+-- ✅ Insert sample users
+INSERT INTO users (username, password, role) VALUES
+('admin', 'admin123', 'admin'),
+('hemabala', 'hema123', 'user');
+
+-- ✅ Create the 'buses' table
+CREATE TABLE buses (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    bus_name VARCHAR(100) NOT NULL,
+    source VARCHAR(50) NOT NULL,
+    destination VARCHAR(50) NOT NULL,
+    total_seats INT NOT NULL,
+    available_seats INT NOT NULL
+);
+
+-- ✅ Insert sample buses
+INSERT INTO buses (bus_name, source, destination, total_seats, available_seats) VALUES
+('KPN Travels', 'Chennai', 'Madurai', 45, 45),
+('SRS Travels', 'Coimbatore', 'Bangalore', 40, 40),
+('Rathimeena', 'Chennai', 'Trichy', 42, 42);
+
+-- ✅ Create the 'bookings' table
+CREATE TABLE bookings (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(50) NOT NULL,
+    bus_id INT NOT NULL,
+    passenger_name VARCHAR(100),
+    seat_no INT,
+    booking_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (bus_id) REFERENCES buses(id) ON DELETE CASCADE
+);
+
+-- ✅ Insert sample booking (optional)
+INSERT INTO bookings (username, bus_id, passenger_name, seat_no) VALUES
+('hemabala', 1, 'Hemabala J', 5);
+
+-- ✅ Verify creation
+SHOW TABLES;
+
+-- ✅ Preview data
+SELECT * FROM users;
+SELECT * FROM buses;
+SELECT * FROM bookings;
